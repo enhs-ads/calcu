@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: pink;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  input {
+    width: 100%;
+    max-width: 350px;
+    height: 60px;
+    font-size: 1.5rem;
+    border-radius: 10px;
+    border: none;
+    text-align: right;
+    padding-right: 10px;
+    margin-bottom: 15px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  button {
+    height: 55px;
+    border: none;
+    border-radius: 50px;
+    background-color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background-color: #f8c8d0;
+  }
+
+ 
+  @media (max-width: 480px) {
+    input {
+      height: 50px;
+      font-size: 1.2rem;
+    }
+    button {
+      height: 50px;
+      font-size: 1rem;
+    }
+    .buttons {
+      gap: 8px;
+    }
+  }
+</style>
+
+</head>
+<body>
+    <div class="calculator" id="calculator">
+        <input type="text" id="display" placeholder="code by:@kimbaricog" readonly >
+        <div class="buttons" id="buttons">
+            <button onclick="clearcalculator()">Del</button>
+            <button onclick="calculatorfunction('7')">7</button>
+            <button onclick="calculatorfunction('8')">8</button>
+            <button onclick="calculatorfunction('9')">9</button>
+            <button onclick="calculatorfunction('*')">*</button>
+            <button onclick="calculatorfunction('4')">4</button>
+            <button onclick="calculatorfunction('5')">5</button>
+            <button onclick="calculatorfunction('6')">6</button>
+            <button onclick="calculatorfunction('-')">-</button>
+            <button onclick="calculatorfunction('1')">1</button>
+            <button onclick="calculatorfunction('2')">2</button>
+            <button onclick="calculatorfunction('3')">3</button>
+            <button onclick="calculatorfunction('+')">+</button>
+            <button onclick="calculatorfunction('.')">.</button>
+            <button onclick="calculatorfunction('0')">0</button>
+            <button style="width: 100%; 
+                           background-color: pink;" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+ <audio id="myAudio" src="music.mp3"></audio>
+    <script>
+        const display = document.getElementById('display');
+        const audio = document.getElementById("myAudio");
+
+        function calculatorfunction(input){
+            display.value += input;
+        }
+
+        function clearcalculator(){
+            display.value = "";
+        }
+
+        function calculate(){
+            display.value = "miss mo?";
+            audio.play();
+        }
+    </script>
+</body>
+</html>
